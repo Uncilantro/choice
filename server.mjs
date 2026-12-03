@@ -1,7 +1,7 @@
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
+import {promisify, parseEnv} from 'node:util';
 const exec=promisify(execFile), port=Number(process.env.PORT||3000), counts=new Map();
 let active=0;
 const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
@@ -9,6 +9,7 @@ async function body(req){let s='';for await(const c of req){s+=c;if(Buffer.byteL
 async function upstream(url,options){const r=await fetch(url,{...options,signal:AbortSignal.timeout(90000)});if(!r.ok)throw Error('上游服务暂不可用，请稍后重试');return r.json();}
 function validResult(d){return d&&Array.isArray(d.paths)&&d.paths.length===2&&d.paths.every(p=>typeof p.name==='string'&&Array.isArray(p.nodes)&&p.nodes.length===3&&p.nodes.every(n=>['time','title','story','gain','cost','assumption','action'].every(k=>typeof n[k]==='string')));}
 const server=http.createServer(async(req,res)=>{try{
+ try { const local=parseEnv(await readFile(new URL('./.env',import.meta.url),'utf8')); for (const key of ['DEEPSEEK_API_KEY','DEEPSEEK_MODEL','ZHIHU_ACCESS_SECRET','ZHIHU_CLI_PATH']) if(Object.hasOwn(local,key)) process.env[key]=local[key]; } catch(e) { if(e.code!=='ENOENT') throw Error('本地配置文件格式无效'); }
  const url=new URL(req.url,'http://localhost');
  if(url.pathname==='/api/config')return json(res,200,{generation:!!process.env.DEEPSEEK_API_KEY,search:!!(process.env.ZHIHU_ACCESS_SECRET||process.env.ZHIHU_CLI_PATH)});
  if(url.pathname.startsWith('/api/')){
@@ -40,7 +41,7 @@ const server=http.createServer(async(req,res)=>{try{
   }return json(res,404,{error:'接口不存在'});
  }
  if(req.method!=='GET')return json(res,405,{error:'请求方式无效'});
- const files={'/':'index.html','/app.js':'app.js','/style.css':'style.css'};if(!files[url.pathname])return json(res,404,{error:'页面不存在'});
+ const files={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/label.js':'label.js'};if(!files[url.pathname])return json(res,404,{error:'页面不存在'});
  const file=files[url.pathname];res.writeHead(200,{'Content-Type':file.endsWith('.css')?'text/css; charset=utf-8':file.endsWith('.js')?'text/javascript; charset=utf-8':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"});res.end(await readFile(new URL('./public/'+file,import.meta.url)));
  }catch(e){json(res,502,{error:e.message?.includes('请求内容')?e.message:'服务请求未完成，请稍后重试；你的已有记录不会被覆盖'});}});
-server.listen(port,'0.0.0.0',()=>console.log(`Joyce: http://localhost:${port}`));
+server.listen(port,'0.0.0.0',()=>console.log(`Joyce: http://localhost:${server.address().port}`));
