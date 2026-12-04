@@ -1,0 +1,38 @@
+/* Localized reading surfaces: cream cards, no changes to the road or homepage. */
+#analysisPanel{--reading-surface:#fffaf0;--reading-soft:#f5f0e5;--reading-ink:#252b26;--reading-muted:#62695f;max-width:1160px;margin-inline:auto;color:var(--reading-ink);overflow-wrap:anywhere}
+#analysisPanel .fact-analysis{border:0;padding:0;margin:32px 0 38px;background:none}
+#analysisPanel .fact-analysis summary{font-size:16px;line-height:1.7;padding:0 0 18px;font-weight:700}
+#analysisPanel .fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#analysisPanel .fact-row{padding:22px 24px;border:1.5px solid #171e19;background:var(--reading-surface);border-radius:12px;min-width:0}
+#analysisPanel .analysis-label{display:block;font-size:11px;letter-spacing:.06em;line-height:1.8;color:var(--reading-muted);font-weight:500}
+#analysisPanel .fact-row h4{font-size:15px;font-weight:650;line-height:1.8;margin:10px 0}
+#analysisPanel .fact-row p{font-size:13px;line-height:1.95;margin:0;color:#485046}
+#analysisPanel .unknowns{padding:20px 24px;background:var(--reading-soft);border:1.5px solid #171e19;border-radius:12px;margin:18px 0 0}
+#analysisPanel .unknowns strong{font-size:13px;font-weight:650}
+#analysisPanel .unknowns ul{display:grid;gap:8px;font-size:13px;line-height:1.9;padding-left:18px;margin:10px 0 0}
+#analysisPanel .decision-advice{background:none;border:0;box-shadow:none;padding:0;margin:0 0 56px;border-radius:0}
+#analysisPanel .advice-overview{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+#analysisPanel .recommendation-card,#analysisPanel .conditions-card{padding:28px 30px;background:var(--reading-surface);border:2px solid #171e19;border-radius:14px;min-width:0}
+#analysisPanel .recommendation-card{box-shadow:4px 4px 0 #171e19}
+#analysisPanel .recommendation-card h3{font-size:29px;line-height:1.45;letter-spacing:-.03em;margin:16px 0 20px}
+#analysisPanel .recommendation-card>p{font-size:15px;line-height:2.05;margin:0;max-width:64ch}
+#analysisPanel .advice-footnote{display:block;margin-top:25px;padding-top:16px;border-top:1px solid #171e1926;font-size:11px;line-height:1.8;color:var(--reading-muted)}
+#analysisPanel .conditions-card{border-width:1.5px;background:var(--reading-soft)}
+#analysisPanel .conditions-card h4{font-size:17px;line-height:1.8;margin:12px 0 18px}
+#analysisPanel .conditions-card ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+#analysisPanel .conditions-card li{padding-left:16px;border-left:2px solid #d4cbb8;font-size:13px;line-height:1.95;color:#485046}
+#analysisPanel .action-heading{margin:44px 0 22px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#analysisPanel .action-heading h3{font-size:23px;line-height:1.6;letter-spacing:-.03em;margin:0}
+#analysisPanel .action-heading p{font-size:12px;line-height:1.8;margin:0;color:#454d41}
+#analysisPanel .action-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+#analysisPanel .action-list .action-card{background:var(--reading-surface);border:2px solid #171e19;border-radius:14px;padding:24px;box-shadow:4px 4px 0 #171e19;min-width:0}
+#analysisPanel .action-card-top{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+#analysisPanel .action-number{font-size:13px;line-height:1;width:34px;height:34px;display:grid;place-items:center;border:1.5px solid #171e19;border-radius:50%;background:var(--reading-soft);font-weight:700;flex-shrink:0}
+#analysisPanel .action-time{font-size:11px;font-weight:600;line-height:1.8;color:var(--reading-muted)}
+#analysisPanel .action-card h4{font-size:16px;line-height:1.85;font-weight:650;margin:0 0 23px}
+#analysisPanel .action-card dl{margin:0;border-top:1px solid #171e1926;padding-top:20px;display:grid;gap:22px}
+#analysisPanel .action-card dl>div{min-width:0}
+#analysisPanel .action-card dt{font-size:11px;line-height:1.8;color:var(--reading-muted);margin-bottom:8px;font-weight:600}
+#analysisPanel .action-card dd{font-size:13px;line-height:1.95;margin:0;color:#3f473d}
+@media(max-width:1100px){#analysisPanel .action-list{grid-template-columns:repeat(2,minmax(0,1fr))}#analysisPanel .advice-overview{grid-template-columns:1fr}#analysisPanel .recommendation-card>p{max-width:76ch}}
+@media(max-width:680px){#analysisPanel .fact-grid,#analysisPanel .action-list{grid-template-columns:1fr;gap:18px}#analysisPanel .fact-row,#analysisPanel .unknowns{padding:19px 20px}#analysisPanel .recommendation-card,#analysisPanel .conditions-card{padding:23px 22px}#analysisPanel .recommendation-card h3{font-size:26px;margin:13px 0 17px}#analysisPanel .recommendation-card>p{font-size:14px;line-height:2}#analysisPanel .action-heading{margin-top:35px;gap:7px}#analysisPanel .action-heading h3{font-size:20px}#analysisPanel .action-list .action-card{padding:22px}#analysisPanel .decision-advice{margin-bottom:40px}}

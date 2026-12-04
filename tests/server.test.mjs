@@ -11,11 +11,14 @@ test('isolated server: assets, configuration, API boundaries and hot reload',asy
  let child;
  t.after(async()=>{if(child&&child.exitCode===null){const done=once(child,'exit');child.kill();await done;}await rm(dir,{recursive:true,force:true});});
  await cp(new URL('../server.mjs',import.meta.url),join(dir,'server.mjs'));
+ await cp(new URL('../generation.mjs',import.meta.url),join(dir,'generation.mjs'));
  await cp(new URL('../public',import.meta.url),join(dir,'public'),{recursive:true});
  child=spawn(process.execPath,['server.mjs'],{cwd:dir,env:{...process.env,PORT:'0',DEEPSEEK_API_KEY:'',ZHIHU_ACCESS_SECRET:'',ZHIHU_CLI_PATH:''},stdio:['ignore','pipe','pipe']});
  const base=await new Promise((resolve,reject)=>{let output='';const timer=setTimeout(()=>reject(Error('server startup timeout')),10000);child.stdout.on('data',b=>{output+=b;const match=output.match(/http:\/\/localhost:\d+/);if(match){clearTimeout(timer);resolve(match[0]);}});child.once('error',e=>{clearTimeout(timer);reject(e);});child.once('exit',code=>{clearTimeout(timer);reject(Error('server exited '+code));});});
  const page=await fetch(base);assert.equal(page.status,200);assert.ok((await page.text()).includes('/label.js'));assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));
- for(const asset of ['/style.css','/app.js','/label.js'])assert.equal((await fetch(base+asset)).status,200);
+ for(const asset of ['/style.css','/neo.css','/motion.css','/advice.css','/refinements.css','/app.js','/label.js'])assert.equal((await fetch(base+asset)).status,200);
+ for(const asset of ['joyce-walker.png','joyce-walk-cycle.png','choice-landscape-v1.png']){const response=await fetch(base+'/assets/'+asset);assert.equal(response.status,200);assert.equal(response.headers.get('content-type'),'image/png');assert.ok((await response.arrayBuffer()).byteLength>0);}
+ assert.equal((await fetch(base+'/assets/.pet-image-generation-state.json')).status,404);
  assert.deepEqual(await(await fetch(base+'/api/config')).json(),{generation:false,search:false});
  const post=(path,data,headers={})=>fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(data)});
  assert.equal((await post('/api/search',{query:''})).status,400);
