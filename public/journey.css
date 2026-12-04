@@ -1,0 +1,60 @@
+/* One path, mirrored around the chosen side. */
+.choice-backdrop.history-mode{background:#ffe17c url('/assets/choice-archive.svg') center/cover no-repeat}
+.choice-backdrop.history-mode .choice-depth{display:none}
+.choice-backdrop.history-mode:after{background:linear-gradient(90deg,transparent,#ffe17c55 45%,transparent)}
+#history .history-item{background:#fffaf0;transition:transform 180ms ease,box-shadow 180ms ease}
+@media(hover:hover){#history .history-item:hover{transform:translateY(-2px);box-shadow:4px 6px 0 #171e19}}
+.choice-letters{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.result-mode .choice-letters{display:block}
+.choice-bg-letter{position:absolute;font-family:Arial,sans-serif;font-size:clamp(100px,15vw,235px);font-weight:900;line-height:1;color:#171e19;--letter-opacity:.065;opacity:var(--letter-opacity);animation:choice-letter-drift var(--duration,16s) ease-in-out infinite alternate;will-change:transform;animation-delay:var(--delay,0s);transform-origin:center}
+.choice-bg-letter:nth-child(even){color:transparent;-webkit-text-stroke:2px #171e19;--letter-opacity:.12}
+.letter-0{left:1%;top:9%;--rotation:-12deg;--duration:13s;--delay:-4s}
+.letter-1{right:-2%;top:14%;--rotation:8deg;--duration:17s;--delay:-9s}
+.letter-2{left:-3%;top:44%;--rotation:7deg;--duration:16s;--delay:-13s}
+.letter-3{right:2%;top:47%;--rotation:-10deg;--duration:12s;--delay:-6s}
+.letter-4{left:1%;top:78%;--rotation:-9deg;--duration:15s;--delay:-11s}
+.letter-5{right:-3%;top:78%;--rotation:10deg;--duration:18s;--delay:-17s}
+@keyframes choice-letter-drift{0%{transform:translate(-12px,12px) rotate(calc(var(--rotation) - 4deg)) scale(.97)}50%{transform:translate(5px,-12px) rotate(var(--rotation)) scale(1.02)}100%{transform:translate(20px,-30px) rotate(calc(var(--rotation) + 6deg)) scale(1)}}
+.choice-backdrop:not(.result-mode) .choice-bg-letter,.choice-backdrop.page-inactive .choice-bg-letter{animation-play-state:paused}
+@media(max-width:680px){.choice-bg-letter{font-size:100px;--letter-opacity:.04}.choice-bg-letter:nth-child(even){--letter-opacity:.075}.letter-0,.letter-2,.letter-4{left:-30px}.letter-1,.letter-3,.letter-5{right:-30px}}
+@media(prefers-reduced-motion:reduce){.choice-bg-letter{animation:none;will-change:auto;transform:rotate(var(--rotation))}}
+.choice-backdrop.result-mode{background:#ffe17c url('/assets/journey-map.svg') center/cover no-repeat}
+.choice-backdrop.result-mode .choice-depth{display:none}
+.choice-backdrop.result-mode:after{background:radial-gradient(ellipse at center,#ffe17c80,transparent 80%)}
+.footstep{opacity:0;transition:opacity 200ms ease-out}
+.footstep.is-visible{opacity:.58}
+.footprint-mark{fill:#171e19}
+.single-route:has(.footstep.is-visible) .road-dashes{stroke-opacity:.3}
+@media(prefers-reduced-motion:reduce){.footstep{transition:none}}
+.fork-scene{max-width:760px;margin:46px auto 38px}
+.fork-kicker{font-size:clamp(19px,2.2vw,25px);font-weight:750;letter-spacing:0;line-height:1.6}
+.fork-roads{margin-top:20px;height:235px}
+.fork-you{font-size:16px;font-weight:750;background:#fffaf0;padding:9px 18px;border-radius:9px;box-shadow:3px 4px 0 #171e19}
+.fork-sign{font-size:17px;padding:15px 20px;background:#fffaf0;box-shadow:3px 4px 0 #171e19;transition:background-color 200ms,color 200ms,transform 220ms,box-shadow 220ms}
+.fork-sign[aria-pressed=true]{background:#171e19;color:#fffaf0;box-shadow:4px 5px 0 #fffaf0;outline:2px solid #171e19;outline-offset:3px}
+.route-choice-check{display:none}.fork-sign[aria-pressed=true] .route-choice-check{display:inline;margin-right:9px;color:#ffe17c}
+.fork-sign:focus-visible{outline:3px solid #171e19;outline-offset:6px}
+.route-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:clamp(17px,2vw,21px);font-weight:650;line-height:1.8;margin:24px 0 0}
+.route-caption strong{font-weight:800}
+.exploring-pulse{display:inline-flex;align-items:center;gap:3px;height:20px;margin-right:3px}
+.exploring-pulse i{display:block;background:#171e19;width:3px;height:12px;border-radius:2px;animation:exploring-wave 1300ms ease-in-out infinite}
+.exploring-pulse i:nth-child(2){animation-delay:150ms}.exploring-pulse i:nth-child(3){animation-delay:300ms}
+@keyframes exploring-wave{0%,100%{transform:scaleY(.45);opacity:.4}45%{transform:scaleY(1);opacity:1}}
+.single-route{max-width:1000px}
+.single-route .node{background:#fffaf0}
+.single-route.route-right .timeline-row{padding-left:0;padding-right:34%}
+.single-route.route-right .time-label{float:right;clear:both}
+.single-route.route-right .node{clear:both}
+.single-route .timeline-row:nth-child(1) .node{view-transition-name:journey-card-one}
+.single-route .timeline-row:nth-child(2) .node{view-transition-name:journey-card-two}
+.single-route .timeline-row:nth-child(3) .node{view-transition-name:journey-card-three}
+.walk-character{view-transition-name:journey-traveler}
+::view-transition-group(journey-card-one),::view-transition-group(journey-card-two),::view-transition-group(journey-card-three),::view-transition-group(journey-traveler){animation-duration:480ms;animation-timing-function:cubic-bezier(.22,.8,.2,1)}
+.road-surface{stroke:#fff0b6}.road-dashes{animation:journey-lane 5s linear infinite}
+@keyframes journey-lane{to{stroke-dashoffset:-40}}
+.walk-character.directional-walker{--frame-width:86px;width:var(--frame-width);height:calc(var(--frame-width)*4/3);animation:none;background:none;transform:translate(-50%,-84%)}
+.directional-sprite{width:100%;height:100%;background-image:url('/assets/joyce-directional-v1.png');background-size:600% 300%;background-repeat:no-repeat;background-position:0 0;animation:walk-frames 900ms steps(6) infinite;animation-play-state:paused}
+.directional-walker.moving:not(.turning) .directional-sprite{animation-play-state:running}
+.directional-walker.turning .directional-sprite{animation:none}
+@media(max-width:680px){.fork-kicker{font-size:20px}.fork-roads{height:210px}.fork-sign{font-size:13px;padding:12px;max-width:44%}.fork-you{font-size:14px;padding:8px 13px}.route-caption{font-size:16px;gap:7px}.single-route.route-right .timeline-row{padding-right:27%}.walk-character.directional-walker{--frame-width:64px}.single-route .node{padding:16px}.single-route .node h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.exploring-pulse i,.road-dashes,.directional-sprite{animation:none!important}::view-transition-group(*){animation:none!important}}

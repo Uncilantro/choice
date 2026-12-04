@@ -17,8 +17,6 @@
 #loading:not([hidden]) .loading-scene{animation:loading-enter 240ms cubic-bezier(.2,.8,.2,1) both}
 #loading:not([hidden]) h2{animation:loading-enter 280ms cubic-bezier(.2,.8,.2,1) both}
 @keyframes loading-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.motion-preview{display:block;margin:0 auto 12px;background:none;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:4px;font-size:11px;padding:10px}
-.motion-preview:hover{transform:none;box-shadow:none}
 /* Same gait on the road, only while the reader is scrolling. */
 .walk-character.walk-cycle{--frame-width:65px;object-fit:initial;animation-play-state:paused}
 .walk-character.walk-cycle.moving{animation:walk-frames 900ms steps(6) infinite;transform:translate(-50%,-84%)}

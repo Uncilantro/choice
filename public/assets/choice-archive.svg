@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" stroke="#171e19" stroke-opacity=".035"/></pattern></defs>
+  <path fill="#ffe17c" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v1000H0z"/>
+  <g stroke="#171e19" stroke-opacity=".08" stroke-width="1.5">
+    <path d="M-100 820C220 950 90 440 315 370S410 160 290-100"/>
+    <path d="M1330-70C1190 200 1510 160 1470 430S1230 770 1510 1090"/>
+    <rect x="1230" y="90" width="230" height="300" rx="18" transform="rotate(14 1345 240)"/>
+    <rect x="1210" y="100" width="230" height="300" rx="18" transform="rotate(6 1325 250)"/>
+    <rect x="1190" y="110" width="230" height="300" rx="18" transform="rotate(-2 1305 260)"/>
+    <path d="M70 700h110m-110 14h75M1465 830h50m-25-25v50"/>
+  </g>
+  <path d="M-100 820C220 950 90 440 315 370S410 160 290-100" stroke="#171e19" stroke-opacity=".08" stroke-width="12" stroke-dasharray="2 14"/>
+</svg>
