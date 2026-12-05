@@ -1,4 +1,12 @@
 /* One path, mirrored around the chosen side. */
+.experience-analysis{margin:30px 0}.experience-analysis>h3{font-size:22px;line-height:1.6;margin-bottom:18px}.experience-analysis details{font-size:12px;margin:12px 0 16px}.experience-analysis summary{cursor:pointer}
+.experience-panel{margin:28px auto 44px;padding:26px;border:2px solid #171e19;border-radius:12px;background:#fffaf0;max-width:1000px}
+.experience-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}.experience-brand{font-size:12px;font-weight:650}.experience-heading h3{font-size:23px;margin:9px 0 20px;line-height:1.5}
+.experience-heading button{font-size:13px;flex:none;background:#fff1b2}
+.experience-search{display:flex;gap:12px;align-items:center}.experience-search input{margin:0;flex:1;min-width:0;background:#fff;border:1.5px solid #171e19;border-radius:7px;padding:11px 13px;font-size:13px}.experience-search button{font-size:13px;background:#171e19;color:#fffaf0;box-shadow:none}
+.experience-status{font-size:12px;line-height:1.8;margin:16px 0;color:#62695f}
+.experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.experience-card{padding:20px;border:1px solid #171e1940;border-radius:9px;background:#fff}.experience-author{font-size:11px;color:#62695f}.experience-card h4{font-size:16px;line-height:1.6;margin:12px 0}.experience-card p{font-size:13px;line-height:1.95;margin:0 0 14px}.experience-card a{font-size:12px;font-weight:600;text-underline-offset:4px}
+@media(max-width:680px){.experience-panel{padding:18px}.experience-heading{align-items:flex-start;flex-direction:column;gap:0}.experience-heading h3{font-size:20px;margin-bottom:14px}.experience-heading button{margin-bottom:18px}.experience-grid{grid-template-columns:1fr}.experience-search{gap:8px}}
 .choice-backdrop.history-mode{background:#ffe17c url('/assets/choice-archive.svg') center/cover no-repeat}
 .choice-backdrop.history-mode .choice-depth{display:none}
 .choice-backdrop.history-mode:after{background:linear-gradient(90deg,transparent,#ffe17c55 45%,transparent)}
