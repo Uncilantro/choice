@@ -1,10 +1,17 @@
 /* One path, mirrored around the chosen side. */
+#notice{display:none!important}
+.inline-error{font-size:13px;line-height:1.7;color:#842f22;margin:14px 0}
 .result-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.result-actions button{font-size:12px}
 .community-tag{font-size:12px;font-weight:650;color:#575b50}
 .community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:30px 0 60px}
 .community-card{padding:26px;background:#fffaf0;border:2px solid #171e19;border-radius:12px;box-shadow:4px 5px 0 #171e19}
 .community-card h3{font-size:23px;line-height:1.65;margin:17px 0}.community-card>p{font-size:14px;line-height:1.8}
 .community-card-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:26px}.community-card-foot>span{font-size:12px;margin-right:auto}.community-card-foot>button{font-size:12px;background:#fff1b2}
+.community-card-foot>button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 14px;line-height:1.4;white-space:nowrap;flex-shrink:0}
+.community-card-foot>button.community-withdraw{min-width:64px;background:#fffaf0;border:1.5px solid #171e1966;border-radius:8px;color:#4b5149;box-shadow:none;text-decoration:none}
+.community-card-foot>button.community-withdraw:hover{background:#f5f0e5;border-color:#171e19;color:#171e19;box-shadow:none;transform:none}
+.community-card-foot>button.community-withdraw:active{background:#eee7d7}
+.community-card-foot>button.community-withdraw:focus-visible{outline:2px solid #171e19;outline-offset:3px}
 @media(max-width:680px){.sidebar .brand{gap:6px;font-size:17px}.sidebar .brand small{display:none}.sidebar .brand-mark{width:28px;height:28px}.sidebar nav{gap:1px}.sidebar .nav{font-size:10px;padding:8px 6px}.community-grid{grid-template-columns:1fr}.community-card{padding:21px}.community-card h3{font-size:20px}.result-heading{flex-wrap:wrap}.result-actions{justify-content:flex-start;margin-top:10px}}
 .experience-analysis{margin:30px 0}.experience-analysis>h3{font-size:22px;line-height:1.6;margin-bottom:18px}.experience-analysis details{font-size:12px;margin:12px 0 16px}.experience-analysis summary{cursor:pointer}
 .experience-panel{margin:28px auto 44px;padding:26px;border:2px solid #171e19;border-radius:12px;background:#fffaf0;max-width:1000px}

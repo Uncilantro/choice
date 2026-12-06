@@ -5,7 +5,8 @@ let records=[],current=null,sources=[],selected=new Set(),busy=false,config={};
 const experienceCache=new Map(),experiencePending=new Set();
 let generationController=null,loadingTimer=null,loadingFocus=null;
 try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(d))records=d.filter(validRecord);}catch{notify('本地记录暂时无法读取。你仍可探索，并导出当前结果。');}
-function notify(t){$('notice').textContent=t;$('notice').hidden=false;}
+function notify(){const notice=$('notice');if(notice)notice.hidden=true;}
+function formError(message){const id=$('prepare').hidden?'changeError':'prepareError';const element=$(id);if(element){element.textContent=message;element.hidden=!message;}}
 function show(id){['home','prepare','result','history','community'].forEach(k=>$(k).hidden=k!==id);$('homeNav').classList.toggle('active',id!=='history'&&id!=='community');$('historyNav').classList.toggle('active',id==='history');$('communityNav').classList.toggle('active',id==='community');window.scrollTo({top:0,behavior:'instant'});}
 function counts(){$('count').textContent=records.length;}
 function validVersion(v){return v&&typeof v.id==='string'&&Array.isArray(v.sources)&&Array.isArray(v.paths)&&v.paths.length===2&&v.paths.every(p=>typeof p.name==='string'&&Array.isArray(p.nodes)&&p.nodes.length===3&&p.nodes.every(n=>['time','title','story','gain','cost','assumption','action'].every(k=>typeof n[k]==='string')));}
@@ -15,9 +16,13 @@ function saveDraft(){try{localStorage.setItem(DRAFT,JSON.stringify({question:$('
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d){$('question').value=d.question||'';$('optionA').value=d.a||'';$('optionB').value=d.b||'';$('background').value=d.background||'';}}catch{}
 ['question','optionA','optionB','background'].forEach(id=>$(id).addEventListener('input',saveDraft));
 const examples=[{q:'毕业了，我该继续升学，还是先进入职场？',a:'继续升学',b:'先就业'},{q:'毕业后，去深圳闯一闯，还是回老家发展？',a:'去深圳工作',b:'回老家发展'},{q:'一份成长更快的创业公司 offer，和一份稳定的大公司 offer，我该怎么选？',a:'加入创业公司',b:'加入大公司'}];
-document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{const e=examples[Number(b.dataset.example)];$('question').value=e.q;$('optionA').value=e.a;$('optionB').value=e.b;saveDraft();prepare();});
-function prepare(){if(!$('question').value.trim())return;$('questionSummary').textContent=$('question').value;show('prepare');}
-$('choiceForm').onsubmit=e=>{e.preventDefault();prepare();};$('backHome').onclick=()=>show('home');$('homeNav').onclick=()=>show('home');
+document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{const e=examples[Number(b.dataset.example)];$('question').value=e.q;$('optionA').value=e.a;$('optionB').value=e.b;saveDraft();prepare(true);});
+let optionRequest=null,preparedQuestion='',optionEdit=0;
+for(const id of ['optionA','optionB'])$(id).addEventListener('input',()=>{optionEdit++;if(optionRequest){optionRequest.abort();optionRequest=null;$('generateBtn').disabled=false;$('prepareForm').removeAttribute('aria-busy');$('optionA').placeholder='填写一种选择';$('optionB').placeholder='填写另一种选择';}formError('');});
+async function prepare(known=false){const question=$('question').value.trim();if(!question)return;optionRequest?.abort();$('questionSummary').textContent=question;show('prepare');formError('');if(question!==preparedQuestion){sources=[];selected.clear();renderSources();}if(known||(question===preparedQuestion&&$('optionA').value.trim()&&$('optionB').value.trim())){preparedQuestion=question;$('generateBtn').disabled=false;saveDraft();return;}
+ preparedQuestion=question;$('optionA').value='';$('optionB').value='';saveDraft();const controller=new AbortController();optionRequest=controller;const edit=optionEdit;$('prepareForm').setAttribute('aria-busy','true');$('generateBtn').disabled=true;for(const id of ['optionA','optionB'])$(id).placeholder='正在识别选项…';try{const result=await api('options',{question},controller.signal);if(optionRequest!==controller||$('question').value.trim()!==question||edit!==optionEdit)return;$('optionA').value=result.options[0];$('optionB').value=result.options[1];saveDraft();}catch(error){if(optionRequest===controller&&!controller.signal.aborted)formError(error.message);}finally{if(optionRequest===controller){optionRequest=null;$('generateBtn').disabled=false;$('prepareForm').removeAttribute('aria-busy');$('optionA').placeholder='填写一种选择';$('optionB').placeholder='填写另一种选择';}}}
+
+$('choiceForm').onsubmit=e=>{e.preventDefault();prepare();};$('backHome').onclick=()=>{optionRequest?.abort();show('home');};$('homeNav').onclick=()=>show('home');
 async function api(path,data,signal){const response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:signal?AbortSignal.any([signal,AbortSignal.timeout(100000)]):AbortSignal.timeout(100000)});const result=await response.json();if(!response.ok)throw Error(result.error||'服务暂不可用');return result;}
 function renderSources(){$('sources').innerHTML=(sources.length?'<p class="privacy">勾选要参考的经历，生成时会结合这些摘要分析。</p>':'')+sources.map((s,i)=>`<label class="source"><input type="checkbox" data-source="${i}" ${selected.has(i)?'checked':''}><strong>${esc(s.title)}</strong><small>${esc(s.author)} · 知乎原帖摘要</small><p>${esc(s.text.slice(0,200))}${s.text.length>200?'…':''}</p>${safeUrl(s.url)?`<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">读知乎原帖</a>`:''}</label>`).join('');$('sources').querySelectorAll('[data-source]').forEach(c=>c.onchange=()=>c.checked?selected.add(Number(c.dataset.source)):selected.delete(Number(c.dataset.source)));}
 $('useZhihu').onchange=()=>{$('sources').hidden=!$('useZhihu').checked;$('searchBtn').disabled=!$('useZhihu').checked;};
@@ -30,7 +35,7 @@ $('stopWaiting').onclick=()=>{if(generationController){generationController.abor
 $('loading').addEventListener('keydown',e=>{if(e.key==='Escape'){$('stopWaiting').click();}if(e.key==='Tab'){e.preventDefault();$('stopWaiting').focus();}});
 async function generate(change=''){
  if(busy)return;if(change&&current?.versions.length>=30){notify('当前记录已达到 30 个版本，请导出备份后开始新的探索。');return;}
- generationController=new AbortController();loading(true);try{
+ formError('');generationController=new AbortController();loading(true);try{
  const creating=!change,previous=creating?null:current.versions.at(-1);
  let used=creating?($('useZhihu').checked?sources.filter((_,i)=>selected.has(i)):[]):previous.sources;
  const input=creating?{question:$('question').value.trim(),options:[$('optionA').value.trim(),$('optionB').value.trim()],background:$('background').value.trim()}:{question:current.question,options:current.options,background:previous.background||current.background||''};
@@ -41,8 +46,8 @@ async function generate(change=''){
  const version={id:crypto.randomUUID(),parentId:previous?.id||null,createdAt:new Date().toISOString(),background:nextBackground,change,mode:'live',sources:used,paths:result.paths,understanding:result.understanding,advice:result.advice,experienceInsights:result.experienceInsights||[]};
  if(!validVersion(version))throw Error('生成结果不完整，请重试');
  if(creating)current={schemaVersion:1,id:crypto.randomUUID(),question:input.question,options:input.options,background:input.background,createdAt:new Date().toISOString(),versions:[]};
- current.versions.push(version);persist();renderResult();show('result');$('change').value='';
- }catch(e){notify(e.name==='AbortError'?'已停止等待，已有记录未改变。服务端请求可能仍在完成。':e.name==='TimeoutError'?'生成等待超时，请稍后重试。已有记录未被覆盖。':e.message);}finally{generationController=null;loading(false);}
+ current.versions.push(version);if(current.communityDemo)saveCommunityBranch();else persist();renderResult();show('result');$('change').value='';
+ }catch(e){formError(e.name==='AbortError'?'已停止等待，已有记录未改变。服务端请求可能仍在完成。':e.name==='TimeoutError'?'生成等待超时，请稍后重试。已有记录未被覆盖。':e.message);}finally{generationController=null;loading(false);}
 }
 $('prepareForm').onsubmit=e=>{e.preventDefault();generate();};$('changeForm').onsubmit=e=>{e.preventDefault();if(current?.communityDemo)applyCommunityChange($('change').value.trim());else generate($('change').value.trim());};
 let activePath=0;
