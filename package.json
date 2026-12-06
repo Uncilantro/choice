@@ -1,12 +1,12 @@
 {
   "name": "joyce-life-choices",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
     "dev": "node --env-file-if-exists=.env server.mjs",
-    "check": "node --check generation.mjs && node --check server.mjs && node --check public/app.js && node --check public/label.js",
+    "check": "node --check generation.mjs && node --check server.mjs && node --check public/app.js && node --check public/label.js && node --check public/community.js",
     "test": "node --test"
   },
   "engines": {

@@ -6,7 +6,7 @@ const experienceCache=new Map(),experiencePending=new Set();
 let generationController=null,loadingTimer=null,loadingFocus=null;
 try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(d))records=d.filter(validRecord);}catch{notify('本地记录暂时无法读取。你仍可探索，并导出当前结果。');}
 function notify(t){$('notice').textContent=t;$('notice').hidden=false;}
-function show(id){['home','prepare','result','history'].forEach(k=>$(k).hidden=k!==id);$('homeNav').classList.toggle('active',id!=='history');$('historyNav').classList.toggle('active',id==='history');window.scrollTo({top:0,behavior:'instant'});}
+function show(id){['home','prepare','result','history','community'].forEach(k=>$(k).hidden=k!==id);$('homeNav').classList.toggle('active',id!=='history'&&id!=='community');$('historyNav').classList.toggle('active',id==='history');$('communityNav').classList.toggle('active',id==='community');window.scrollTo({top:0,behavior:'instant'});}
 function counts(){$('count').textContent=records.length;}
 function validVersion(v){return v&&typeof v.id==='string'&&Array.isArray(v.sources)&&Array.isArray(v.paths)&&v.paths.length===2&&v.paths.every(p=>typeof p.name==='string'&&Array.isArray(p.nodes)&&p.nodes.length===3&&p.nodes.every(n=>['time','title','story','gain','cost','assumption','action'].every(k=>typeof n[k]==='string')));}
 function validRecord(r){return r&&r.schemaVersion===1&&typeof r.id==='string'&&typeof r.question==='string'&&Array.isArray(r.options)&&r.options.length===2&&r.options.every(x=>typeof x==='string')&&Array.isArray(r.versions)&&r.versions.length>0&&r.versions.length<=30&&r.versions.every(validVersion);}
@@ -44,7 +44,7 @@ async function generate(change=''){
  current.versions.push(version);persist();renderResult();show('result');$('change').value='';
  }catch(e){notify(e.name==='AbortError'?'已停止等待，已有记录未改变。服务端请求可能仍在完成。':e.name==='TimeoutError'?'生成等待超时，请稍后重试。已有记录未被覆盖。':e.message);}finally{generationController=null;loading(false);}
 }
-$('prepareForm').onsubmit=e=>{e.preventDefault();generate();};$('changeForm').onsubmit=e=>{e.preventDefault();generate($('change').value.trim());};
+$('prepareForm').onsubmit=e=>{e.preventDefault();generate();};$('changeForm').onsubmit=e=>{e.preventDefault();if(current?.communityDemo)applyCommunityChange($('change').value.trim());else generate($('change').value.trim());};
 let activePath=0;
 function renderResult(index=current.versions.length-1){const v=current.versions[index];$('resultTitle').textContent=current.question;$('resultMode').textContent=v.mode==='demo'?'平行人生 · 示例体验':'属于你的平行人生';$('versions').innerHTML=current.versions.map((x,i)=>`<option value="${i}">第 ${i+1} 版${x.mode==='demo'?' · 示例':''}${x.change?' · '+esc(x.change.slice(0,16)):''}</option>`).join('');$('versions').value=index;syncVersionPicker();$('changeSummary').textContent=v.change?'本次新增条件：'+v.change:'';
  renderAnalysis(v);
@@ -54,6 +54,7 @@ function renderResult(index=current.versions.length-1){const v=current.versions[
  $('timeline').querySelectorAll('[data-route]').forEach(button=>button.onclick=()=>switchRoute(Number(button.dataset.route),index));
  renderExperiences(v);
  $('changeBtn').textContent='重新看看';$('changeForm').querySelector('p').textContent=index===current.versions.length-1?'加一个新条件，看看生活会怎样转弯。':'新条件将基于最新版本继续，当前正在浏览历史版本。';
+ if(typeof enhanceCommunityResult==='function')enhanceCommunityResult();
 }
 
 function experienceCard(source){const url=safeUrl(source.url);return `<article class="experience-card"><span class="experience-author">${esc(source.author||'知乎作者')} · 知乎摘要</span><h4>${esc(source.title)}</h4><p>${esc(source.text.slice(0,260))}${source.text.length>260?'…':''}</p>${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">读完整经历 ↗</a>`:''}</article>`;}
